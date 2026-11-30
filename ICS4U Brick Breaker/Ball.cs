@@ -21,6 +21,9 @@ namespace ICS4U_Brick_Breaker
 
         private Random _generator;
 
+        public Rectangle BallRect
+            { get { return _ballRect; } }
+
 
         public Ball(Texture2D ballTexture, Rectangle window)
         {
@@ -33,7 +36,7 @@ namespace ICS4U_Brick_Breaker
 
             _window = window;
 
-            _speed = new Vector2(0, -1);
+            _speed = new Vector2(0, -2);
         }
 
         public void Update(List<Brick> bricks, Paddle paddle)
@@ -68,18 +71,31 @@ namespace ICS4U_Brick_Breaker
 
             if (paddleBounce)
             {
-                int offset = MathHelper.Clamp((_ballRect.Center.X - paddle.PaddleCenter.X) / (paddle.Rectangle.X / 2), -1, 1);
+                float offset = MathHelper.Clamp((float)(_ballRect.Center.X - paddle.PaddleCenter.X) / (paddle.Rectangle.Width / 2f), -1f, 1f);
 
-                float currentSpeedX = _speed.X;
+                
+                _speed.Y = -Math.Abs(_speed.Y);
 
-                if (offset >= 0.5)
+                // Adjust horizontal speed based on hit location (assuming max horizontal speed of 5)
+                float maxBounceSpeedX = 2f;
+
+                if (offset >= 0.5f)
                 {
-                    _speed.X = 0;
+                    // Hit right side: send ball right
+                    _speed.X = offset * maxBounceSpeedX + 0.1f;
                 }
-                else if (offset <= -0.5)
+                else if (offset <= -0.5f)
                 {
-                    _speed.X = 0;
+                    // Hit left side: send ball left
+                    _speed.X = offset * maxBounceSpeedX -0.1f; 
                 }
+                else
+                {
+
+                }
+
+
+
 
                 paddleBounce = false;
             }
@@ -111,12 +127,21 @@ namespace ICS4U_Brick_Breaker
 
             }
 
-            if (_ballRect.Top <= _window.Top || _ballRect.Bottom >= _window.Bottom)
+            if (_ballRect.Top <= _window.Top)
                 _speed.Y *= -1;
 
             if (_ballRect.X <= _window.Left || _ballRect.Right >= _window.Right)
                 _speed.X *= -1;
+
+            
         }
+
+        public void Reset(Paddle paddle)
+        {
+            _ballRect = new Rectangle(paddle.PaddleCenter.X, 500, 50, 50); 
+
+        }
+        
 
         public void Draw(SpriteBatch spriteBatch)
         {

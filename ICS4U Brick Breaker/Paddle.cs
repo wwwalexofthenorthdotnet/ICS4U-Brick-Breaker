@@ -35,11 +35,11 @@ namespace ICS4U_Brick_Breaker
 
             if (keyboardState.IsKeyDown(Keys.D))
             {
-                _paddleRect.X += 2;
+                _paddleRect.X += 5;
             }
             else if (keyboardState.IsKeyDown(Keys.A))
             {
-                _paddleRect.X -= 2;
+                _paddleRect.X -= 5;
 
             }
 
