@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using ICS4U_Monogame_5._5;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,8 @@ namespace ICS4U_Brick_Breaker
         private List<Brick> _bricks;
 
         private Random _generator;
+
+        private ParticleEngine _particleEngine;
 
         public Rectangle BallRect
             { get { return _ballRect; } }
@@ -49,6 +52,8 @@ namespace ICS4U_Brick_Breaker
             {
                 if (bricks[i].Intersects(_ballRect))
                 {
+                    _particleEngine.EmitterLocation = new Vector2( bricks[i].Rectangle.X, bricks[i].Rectangle.Y);
+                    _particleEngine.Enabled = true;
                     bricks.RemoveAt(i);
                     i--;
                     bounce = true;
