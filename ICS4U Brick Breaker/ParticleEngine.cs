@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace ICS4U_Monogame_5._5
 {
     public class ParticleEngine
-{
+    {
         private Random _generator;
         private Vector2 _emitterLocation { get; set; }
         private List<Particle> _particles;
@@ -118,6 +118,8 @@ namespace ICS4U_Monogame_5._5
             _direction = new Vector2(0, -1);
 
             _spawnRect = new Rectangle();
+
+            _doGravity = false;
         }
 
         private Particle GenerateNewParticle()
@@ -125,31 +127,26 @@ namespace ICS4U_Monogame_5._5
             Texture2D texture = _textures[_generator.Next(_textures.Count)];
             Vector2 position = _emitterLocation;
             Vector2 velocity = new Vector2(0, 0);
-            float gravity = 1;
+            bool doGravity = _doGravity;
             if (!_doDirection)
                 velocity = new Vector2(_speed * (float)(_generator.NextDouble() * 2 - 1), _speed * (float)(_generator.NextDouble() * 2 - 1));
             else if (_doDirection)
             {
-                float randspeed = _speed * (float) _generator.NextDouble();
+                float randspeed = _speed * (float)_generator.NextDouble();
 
                 float baseAngleRadians = (float)Math.Atan2(_direction.Y, _direction.X);
                 float spreadRadians = (float)((_generator.NextDouble() * _spreadAngle - _spreadAngle / 2.0) * (Math.PI / 180.0));
                 velocity = new Vector2(randspeed * (float)Math.Cos(baseAngleRadians + spreadRadians), randspeed * (float)Math.Sin((float)baseAngleRadians + spreadRadians));
             }
-            
 
-            if  (DoGravity)
-            { 
-                velocity = Vector2.Add(velocity, new Vector2(0, gravity));
-            }
-            
+
             float angle = _angle;
             //float angularVelocity = 1f * (float)(_generator.NextDouble() * 2 - 1);
             float angularVelocity = 1f * _angularVelocity;
             Color baseColor = _baseColor;
             Color secondaryColor = _secondaryColor;
             if (_randomizeColor)
-            { 
+            {
                 baseColor = new Color((float)_generator.NextDouble(), (float)_generator.NextDouble(), (float)_generator.NextDouble());
                 secondaryColor = baseColor;
             }
@@ -169,7 +166,7 @@ namespace ICS4U_Monogame_5._5
             }
 
 
-            return new Particle(texture, position, velocity, angle, angularVelocity, baseColor, secondaryColor, size, TTL, fadeOut, doGrow, doShrink);
+            return new Particle(texture, position, velocity, angle, angularVelocity, baseColor, secondaryColor, size, TTL, fadeOut, doGrow, doShrink, doGravity);
         }
 
         public void Update()
@@ -181,16 +178,16 @@ namespace ICS4U_Monogame_5._5
                     _particles.Add(GenerateNewParticle());
                 }
             }
-                for (int i = 0; i < _particles.Count; i++)
+            for (int i = 0; i < _particles.Count; i++)
+            {
+                _particles[i].Update();
+                if (_particles[i].Dead)
                 {
-                    _particles[i].Update();
-                    if (_particles[i].Dead)
-                    {
-                        _particles.RemoveAt(i);
-                        i--;
-                    }
+                    _particles.RemoveAt(i);
+                    i--;
                 }
-            
+            }
+
         }
 
         public void Draw(SpriteBatch spriteBatch)
@@ -201,5 +198,5 @@ namespace ICS4U_Monogame_5._5
             }
         }
 
-}
+    }
 }

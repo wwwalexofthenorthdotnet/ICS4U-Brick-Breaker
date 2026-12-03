@@ -28,10 +28,10 @@ namespace ICS4U_Monogame_5._5
         private bool _fadeOut;
         private bool _doGrow;
         private bool _doShrink;
+        private bool _doGravity;
 
 
-
-        public Particle(Texture2D texture, Vector2 position, Vector2 velocity, float angle, float angularVelocity, Color baseColor, Color secondaryColor, int size, int TTL, bool fadeOut, bool doGrow, bool doShrink)
+        public Particle(Texture2D texture, Vector2 position, Vector2 velocity, float angle, float angularVelocity, Color baseColor, Color secondaryColor, int size, int TTL, bool fadeOut, bool doGrow, bool doShrink, bool doGravity)
         {
             _texture = texture;
             _position = position;
@@ -48,18 +48,21 @@ namespace ICS4U_Monogame_5._5
             _doShrink = doShrink;
             _opacity = 1f;
             _initialTTL = TTL;
+            _doGravity = doGravity;
         }
 
         public bool Dead
         {
-            get 
-            { 
-                return _TTL <= 0; 
+            get
+            {
+                return _TTL <= 0;
             }
         }
 
         public void Update()
         {
+            if (_doGravity)
+                _velocity.Y += 0.2f;
             _position += _velocity;
             _angle += _angularVelocity;
             _rect.Location = _position.ToPoint();
@@ -88,10 +91,10 @@ namespace ICS4U_Monogame_5._5
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            
-                Vector2 origin = new Vector2(_texture.Width / 2, _texture.Height / 2);
-                spriteBatch.Draw(_texture, _rect, null, _color * _opacity, _angle, origin, SpriteEffects.None, 0f);
-            
+
+            Vector2 origin = new Vector2(_texture.Width / 2, _texture.Height / 2);
+            spriteBatch.Draw(_texture, _rect, null, _color * _opacity, _angle, origin, SpriteEffects.None, 0f);
+
         }
     }
 }

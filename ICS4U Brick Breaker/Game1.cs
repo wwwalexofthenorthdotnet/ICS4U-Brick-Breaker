@@ -17,6 +17,8 @@ namespace ICS4U_Brick_Breaker
         Texture2D ballTexture;
         Texture2D paddleTexture;
 
+        ParticleEngine particleEngine;
+
         List<Brick> bricks;
 
         Rectangle window;
@@ -46,8 +48,8 @@ namespace ICS4U_Brick_Breaker
             _graphics.PreferredBackBufferWidth = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width;
             _graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height;
 
-            _graphics.PreferredBackBufferWidth = 670;
-            _graphics.PreferredBackBufferHeight = 420;
+            //_graphics.PreferredBackBufferWidth = 670;
+            //_graphics.PreferredBackBufferHeight = 420;
 
             _graphics.IsFullScreen = false;
 
@@ -105,9 +107,9 @@ namespace ICS4U_Brick_Breaker
             ball.Update(bricks, paddle);
             //ball.Bounce();
 
-            if (ball.BallRect.X >= window.Bottom)
+            if (ball.IsDead())
             {
-                ball.Reset(paddle);
+                ball.Reset(paddle.Rectangle);
             }
 
 

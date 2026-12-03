@@ -136,12 +136,25 @@ namespace ICS4U_Brick_Breaker
             
         }
 
-        public void Reset(Paddle paddle)
+        public bool IsDead()
         {
-            _ballRect = new Rectangle(paddle.PaddleCenter.X, 500, 50, 50); 
-
+            if (_ballRect.Y >= _window.Bottom)
+            {
+                return true;
+                
+            }
+            else
+                return false;
+           
         }
-        
+
+        public void Reset(Rectangle paddle)
+        {
+            _ballRect = new Rectangle(paddle.Center.X - 25, 500, 50, 50);
+
+            _speed = new Vector2(0, -1);
+        }
+
 
         public void Draw(SpriteBatch spriteBatch)
         {
