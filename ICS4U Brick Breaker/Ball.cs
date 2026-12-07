@@ -28,7 +28,7 @@ namespace ICS4U_Brick_Breaker
             { get { return _ballRect; } }
 
 
-        public Ball(Texture2D ballTexture, Rectangle window)
+        public Ball(Texture2D ballTexture, Rectangle window, List<Texture2D> particles)
         {
             _ballTexture = ballTexture;
 
@@ -40,6 +40,8 @@ namespace ICS4U_Brick_Breaker
             _window = window;
 
             _speed = new Vector2(0, -2);
+
+            _particleEngine = new ParticleEngine(particles, new Vector2(100, 100 ), false);
         }
 
         public void Update(List<Brick> bricks, Paddle paddle)
@@ -52,12 +54,11 @@ namespace ICS4U_Brick_Breaker
             {
                 if (bricks[i].Intersects(_ballRect))
                 {
-                    _particleEngine.EmitterLocation = new Vector2( bricks[i].Rectangle.X, bricks[i].Rectangle.Y);
-                    _particleEngine.Enabled = true;
                     bricks.RemoveAt(i);
                     i--;
                     bounce = true;
                 }
+
 
             }
 
@@ -138,7 +139,7 @@ namespace ICS4U_Brick_Breaker
             if (_ballRect.X <= _window.Left || _ballRect.Right >= _window.Right)
                 _speed.X *= -1;
 
-            
+            _particleEngine.Update();
         }
 
         public bool IsDead()

@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace ICS4U_Brick_Breaker
 {
@@ -17,7 +18,7 @@ namespace ICS4U_Brick_Breaker
         Texture2D ballTexture;
         Texture2D paddleTexture;
 
-        ParticleEngine particleEngine;
+        List<Texture2D> particles;
 
         List<Brick> bricks;
 
@@ -27,6 +28,9 @@ namespace ICS4U_Brick_Breaker
         MouseState prevMouseState;
         KeyboardState keyboardState;
         KeyboardState prevKeyboardState;
+
+        Color color;
+        List<Color> colors;
 
         Ball ball;
 
@@ -59,15 +63,24 @@ namespace ICS4U_Brick_Breaker
 
             bricks = new List<Brick>();
 
+            particles = new List<Texture2D>();
+
             base.Initialize();
+
+            colors = new List<Color>() { Color.Red, Color.Orange, Color.Yellow, Color.LawnGreen };
 
             for (int i = 0; i < 11; i++)
             {
                 for (int x = 0; x < 4; x++)
-                    bricks.Add(new Brick(new Rectangle(105 * i + 60, 100 * x + 50, 100, 40), brickTexture));
+                {
+                    color = colors[x];
+                    bricks.Add(new Brick(new Rectangle(105 * i + 60, 100 * x + 50, 100, 40), brickTexture, color));
+                }
+                
+
             }
 
-            ball = new Ball(ballTexture, window);
+            ball = new Ball(ballTexture, window, particles);
 
             paddle = new Paddle(paddleTexture, window);
         }
@@ -83,6 +96,8 @@ namespace ICS4U_Brick_Breaker
             ballTexture = Content.Load<Texture2D>("images/circle");
 
             paddleTexture = Content.Load<Texture2D>("images/paddle");
+
+            particles.Add(Content.Load<Texture2D>("images/circle"));
 
         }
 
@@ -131,7 +146,7 @@ namespace ICS4U_Brick_Breaker
             foreach (Brick brick in bricks)
 
             {
-                brick.Draw(_spriteBatch, Color.White);
+                brick.Draw(_spriteBatch);
             }
 
             paddle.Draw(_spriteBatch);

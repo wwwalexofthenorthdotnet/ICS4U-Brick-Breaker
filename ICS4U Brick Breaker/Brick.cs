@@ -16,10 +16,12 @@ namespace ICS4U_Brick_Breaker
         private Color _color;
 
 
-        public Brick(Rectangle brickRect, Texture2D brickTexture)
+
+        public Brick(Rectangle brickRect, Texture2D brickTexture, Color color)
         {
             _brickRect = brickRect;
             _brickTexture = brickTexture;
+            _color = color;
         }
 
         public bool Intersects(Rectangle rectangle)
@@ -29,9 +31,9 @@ namespace ICS4U_Brick_Breaker
 
         public Rectangle Rectangle { get { return _brickRect; } }
 
-        public void Draw(SpriteBatch spriteBatch, Color color)
+        public void Draw(SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(_brickTexture, _brickRect, color);
+            spriteBatch.Draw(_brickTexture, _brickRect, _color);
         }
     }
 }
