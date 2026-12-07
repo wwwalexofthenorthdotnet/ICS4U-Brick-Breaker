@@ -54,9 +54,13 @@ namespace ICS4U_Brick_Breaker
             {
                 if (bricks[i].Intersects(_ballRect))
                 {
+                    _particleEngine.EmitterLocation = new Vector2(bricks[i].Rectangle.Center.X, bricks[i].Rectangle.Center.Y);
+                    _particleEngine.Enabled = true;
                     bricks.RemoveAt(i);
                     i--;
                     bounce = true;
+                    _particleEngine.Enabled = false;
+
                 }
 
 
@@ -165,6 +169,7 @@ namespace ICS4U_Brick_Breaker
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(_ballTexture, _ballRect, Color.White);
+            _particleEngine.Draw(spriteBatch);
         }
 
     }
