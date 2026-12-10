@@ -24,6 +24,8 @@ namespace ICS4U_Brick_Breaker
 
         private ParticleEngine _particleEngine;
 
+        private float _elapsedTime;
+
         public Rectangle BallRect
             { get { return _ballRect; } }
 
@@ -41,11 +43,17 @@ namespace ICS4U_Brick_Breaker
 
             _speed = new Vector2(0, -2);
 
-            _particleEngine = new ParticleEngine(particles, new Vector2(100, 100 ), false);
+            _particleEngine = new ParticleEngine(particles, new Vector2(100, 100), false);
         }
 
-        public void Update(List<Brick> bricks, Paddle paddle)
+        public void Update(List<Brick> bricks, Paddle paddle, GameTime gameTime)
         {
+            _particleEngine.FadeOut = true;
+            _particleEngine.DoGravity = true;
+            _particleEngine.TTL = 100;
+            _particleEngine.Total = 15;
+
+
             // Horizontal bounce
             bool bounce = false;
             bool paddleBounce = false;
@@ -55,11 +63,13 @@ namespace ICS4U_Brick_Breaker
                 if (bricks[i].Intersects(_ballRect))
                 {
                     _particleEngine.EmitterLocation = new Vector2(bricks[i].Rectangle.Center.X, bricks[i].Rectangle.Center.Y);
-                    _particleEngine.Enabled = true;
+                    _particleEngine.BaseColor = bricks[i].color;
+
+                    _particleEngine.Burst();
                     bricks.RemoveAt(i);
                     i--;
                     bounce = true;
-                    _particleEngine.Enabled = false;
+                    
 
                 }
 
@@ -118,9 +128,17 @@ namespace ICS4U_Brick_Breaker
             {
                 if (bricks[i].Intersects(_ballRect))
                 {
+                    _particleEngine.EmitterLocation = new Vector2(bricks[i].Rectangle.Center.X, bricks[i].Rectangle.Center.Y);
+                    _particleEngine.BaseColor = bricks[i].color;
+                    
+
+                    _particleEngine.Burst();
                     bricks.RemoveAt(i);
                     i--;
                     bounce = true;
+
+
+
                 }
 
             }
@@ -143,7 +161,8 @@ namespace ICS4U_Brick_Breaker
             if (_ballRect.X <= _window.Left || _ballRect.Right >= _window.Right)
                 _speed.X *= -1;
 
-            _particleEngine.Update();
+            _particleEngine.Update(gameTime);
+
         }
 
         public bool IsDead()

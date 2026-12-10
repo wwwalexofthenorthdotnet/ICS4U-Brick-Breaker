@@ -30,6 +30,7 @@ namespace ICS4U_Brick_Breaker
         }
 
         public Rectangle Rectangle { get { return _brickRect; } }
+        public Color color { get { return _color; } }
 
         public void Draw(SpriteBatch spriteBatch)
         {

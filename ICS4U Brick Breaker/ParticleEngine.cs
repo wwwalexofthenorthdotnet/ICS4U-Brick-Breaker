@@ -50,6 +50,11 @@ namespace ICS4U_Monogame_5._5
 
         private int _total;
 
+        private bool _doBurst;
+
+        private float _burstTimer;
+        private float _burstDuration;
+
         public bool Enabled
         {
             get { return _enabled; }
@@ -81,11 +86,14 @@ namespace ICS4U_Monogame_5._5
         public bool DoRect { get { return _doRect; } set { _doRect = value; } }
         public bool DoDirection { get { return _doDirection; } set { _doDirection = value; } }
         public bool DoGravity { get { return _doGravity; } set { _doGravity = value; } }
+        public bool DoBurst { get { return _doBurst; } set { _doBurst = value; } }
 
         public Vector2 Direction { get { return _direction; } set { _direction = value; } }
         public float SpreadAngle { get { return _spreadAngle; } set { _spreadAngle = value; } }
 
         public int Total { get { return _total; } set { _total = value; } }
+
+        public float BurstDuration { get { return _burstDuration; } set { _burstDuration = value; } }
 
         public ParticleEngine(List<Texture2D> textures, Vector2 location, bool enabled)
         {
@@ -120,6 +128,11 @@ namespace ICS4U_Monogame_5._5
             _spawnRect = new Rectangle();
 
             _doGravity = false;
+
+            _burstTimer = 0f;
+            _burstDuration = 0.1f; // Default 0.1 second burst
+
+
         }
 
         private Particle GenerateNewParticle()
@@ -169,15 +182,39 @@ namespace ICS4U_Monogame_5._5
             return new Particle(texture, position, velocity, angle, angularVelocity, baseColor, secondaryColor, size, TTL, fadeOut, doGrow, doShrink, doGravity);
         }
 
-        public void Update()
+        public void Burst()
         {
+            _enabled = true;
+            _doBurst = true;
+            _burstTimer = 0f;
+        }
+
+        // Call this EVERY FRAME
+        public void Update(GameTime gameTime)
+        {
+
+
             if (_enabled)
             {
                 for (int i = 0; i < _total; i++)
                 {
                     _particles.Add(GenerateNewParticle());
                 }
+
+                // Only count down and auto-disable if it was triggered as a burst
+                if (_doBurst)
+                {
+                    _burstTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+                    if (_burstTimer >= _burstDuration)
+                    {
+                        _enabled = false;
+                        _doBurst = false;
+                        _burstTimer = 0f;
+                    }
+                }
             }
+
             for (int i = 0; i < _particles.Count; i++)
             {
                 _particles[i].Update();
@@ -187,8 +224,8 @@ namespace ICS4U_Monogame_5._5
                     i--;
                 }
             }
-
         }
+
 
         public void Draw(SpriteBatch spriteBatch)
         {

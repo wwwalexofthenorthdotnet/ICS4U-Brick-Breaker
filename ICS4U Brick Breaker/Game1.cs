@@ -119,7 +119,7 @@ namespace ICS4U_Brick_Breaker
             Vector2 virtualMousePosition = Vector2.Transform(physicalMousePosition, inverseMatrix);
 
             paddle.Update(keyboardState);
-            ball.Update(bricks, paddle);
+            ball.Update(bricks, paddle, gameTime);
             //ball.Bounce();
 
             if (ball.IsDead())
